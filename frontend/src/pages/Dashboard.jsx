@@ -42,28 +42,7 @@ function Dashboard() {
       setStudents(result.data);
     } else {
       setError(result.error);
-      // Usar datos de ejemplo si falla la conexión
-      const mockStudents = [
-        {
-          id: 1,
-          codigo: '2020100001',
-          dni: '71234567',
-          nombres: 'Juan Carlos',
-          apellidos: 'Pérez García',
-          correo: 'juan.perez@uncp.edu.pe',
-          carrera: 'Ingeniería de Sistemas'
-        },
-        {
-          id: 2,
-          codigo: '2020100002',
-          dni: '72345678',
-          nombres: 'María Elena',
-          apellidos: 'López Ramírez',
-          correo: 'maria.lopez@uncp.edu.pe',
-          carrera: 'Ingeniería de Sistemas'
-        }
-      ];
-      setStudents(mockStudents);
+      setStudents([]);
     }
     setLoading(false);
   };
@@ -91,27 +70,16 @@ function Dashboard() {
         setStudents(prev => prev.map(s => 
           s.id === selectedStudent.id ? { ...result.data } : s
         ));
-      } else {
-        // Fallback local si falla la conexión
-        setStudents(prev => prev.map(s => 
-          s.id === selectedStudent.id ? { ...studentData, id: s.id } : s
-        ));
       }
+      return result;
     } else {
       // Crear nuevo estudiante
       const result = await studentService.create(studentData);
       if (result.success) {
         setStudents(prev => [...prev, result.data]);
-      } else {
-        // Fallback local si falla la conexión
-        const newStudent = {
-          ...studentData,
-          id: Date.now()
-        };
-        setStudents(prev => [...prev, newStudent]);
       }
+      return result;
     }
-    handleCloseModal();
   };
 
   const handleOpenConfirm = (student) => {
@@ -128,9 +96,10 @@ function Dashboard() {
     setDeleteLoading(true);
     const result = await studentService.delete(studentToDelete.id);
     
-    if (result.success || !result.success) {
-      // Eliminar de la lista local
+    if (result.success) {
       setStudents(prev => prev.filter(s => s.id !== studentToDelete.id));
+    } else {
+      setError(result.error);
     }
     
     setDeleteLoading(false);
@@ -180,6 +149,13 @@ function Dashboard() {
           </button>
         </header>
 
+        {error && (
+          <div className="error-message">
+            <AlertCircle size={18} />
+            <span>{error}</span>
+          </div>
+        )}
+
         {/* Search Bar */}
         <div className="search-container">
           <Search size={20} />
@@ -220,8 +196,8 @@ function Dashboard() {
                     <td>{student.dni}</td>
                     <td>{student.nombres}</td>
                     <td>{student.apellidos}</td>
-                    <td>{student.correo}</td>
-                    <td>{student.carrera}</td>
+                    <td>{student.correoElectronico}</td>
+                    <td>{student.carreraProfesional}</td>
                     <td>
                       <div className="action-buttons">
                         <button

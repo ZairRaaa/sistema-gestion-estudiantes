@@ -1,7 +1,7 @@
 import axios from 'axios';
 import { TOKEN_KEY } from '../utils/constants';
 
-const API_URL = import.meta.env.VITE_API_URL || 'http://localhost:8080';
+const API_URL = import.meta.env.VITE_API_URL || 'http://localhost:8081';
 
 // Instancia de Axios
 const api = axios.create({
@@ -29,7 +29,9 @@ api.interceptors.request.use(
 api.interceptors.response.use(
   (response) => response,
   (error) => {
-    if (error.response?.status === 401) {
+    const requestUrl = error.config?.url || '';
+    const isAuthRequest = requestUrl.endsWith('/login') || requestUrl.endsWith('/register');
+    if (error.response?.status === 401 && !isAuthRequest) {
       // Token inválido o expirado
       localStorage.removeItem(TOKEN_KEY);
       window.location.href = '/login';

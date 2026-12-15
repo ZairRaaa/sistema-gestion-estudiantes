@@ -8,23 +8,30 @@ function StudentModal({ isOpen, onClose, onSave, student }) {
     dni: '',
     nombres: '',
     apellidos: '',
-    correo: '',
-    carrera: ''
+    correoElectronico: '',
+    carreraProfesional: ''
   });
   const [errors, setErrors] = useState({});
   const [loading, setLoading] = useState(false);
 
   useEffect(() => {
     if (student) {
-      setFormData(student);
+      setFormData({
+        codigo: student.codigo || '',
+        dni: student.dni || '',
+        nombres: student.nombres || '',
+        apellidos: student.apellidos || '',
+        correoElectronico: student.correoElectronico || '',
+        carreraProfesional: student.carreraProfesional || ''
+      });
     } else {
       setFormData({
         codigo: '',
         dni: '',
         nombres: '',
         apellidos: '',
-        correo: '',
-        carrera: ''
+        correoElectronico: '',
+        carreraProfesional: ''
       });
     }
     setErrors({});
@@ -51,14 +58,14 @@ function StudentModal({ isOpen, onClose, onSave, student }) {
       newErrors.apellidos = 'Los apellidos son obligatorios';
     }
 
-    if (!formData.correo.trim()) {
-      newErrors.correo = 'El correo es obligatorio';
-    } else if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(formData.correo)) {
-      newErrors.correo = 'El correo no es válido';
+    if (!formData.correoElectronico.trim()) {
+      newErrors.correoElectronico = 'El correo es obligatorio';
+    } else if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(formData.correoElectronico)) {
+      newErrors.correoElectronico = 'El correo no es válido';
     }
 
-    if (!formData.carrera.trim()) {
-      newErrors.carrera = 'La carrera es obligatoria';
+    if (!formData.carreraProfesional.trim()) {
+      newErrors.carreraProfesional = 'La carrera es obligatoria';
     }
 
     setErrors(newErrors);
@@ -89,12 +96,14 @@ function StudentModal({ isOpen, onClose, onSave, student }) {
 
     setLoading(true);
     
-    // TODO: Integrar con backend en fase posterior
-    setTimeout(() => {
-      onSave(formData);
+    const result = await onSave(formData);
+    if (result?.success === false) {
+      setErrors(prev => ({ ...prev, general: result.error }));
+    } else {
       setLoading(false);
       onClose();
-    }, 500);
+    }
+    setLoading(false);
   };
 
   if (!isOpen) return null;
@@ -110,6 +119,12 @@ function StudentModal({ isOpen, onClose, onSave, student }) {
         </div>
 
         <form onSubmit={handleSubmit} className="modal-form">
+          {errors.general && (
+            <div className="error-message">
+              <AlertCircle size={18} /> {errors.general}
+            </div>
+          )}
+
           <div className="form-row">
             <div className="form-group">
               <label htmlFor="codigo">Código *</label>
@@ -123,11 +138,11 @@ function StudentModal({ isOpen, onClose, onSave, student }) {
                 disabled={loading}
                 className={errors.codigo ? 'error' : ''}
               />
-              {errors.codigo && (
+          {errors.codigo && (
                 <span className="field-error">
                   <AlertCircle size={14} /> {errors.codigo}
                 </span>
-              )}
+          )}
             </div>
 
             <div className="form-group">
@@ -192,33 +207,33 @@ function StudentModal({ isOpen, onClose, onSave, student }) {
           </div>
 
           <div className="form-group">
-            <label htmlFor="correo">Correo Electrónico *</label>
+            <label htmlFor="correoElectronico">Correo Electrónico *</label>
             <input
               type="email"
-              id="correo"
-              name="correo"
-              value={formData.correo}
+              id="correoElectronico"
+              name="correoElectronico"
+              value={formData.correoElectronico}
               onChange={handleChange}
               placeholder="estudiante@uncp.edu.pe"
               disabled={loading}
-              className={errors.correo ? 'error' : ''}
+              className={errors.correoElectronico ? 'error' : ''}
             />
-            {errors.correo && (
+            {errors.correoElectronico && (
               <span className="field-error">
-                <AlertCircle size={14} /> {errors.correo}
+                <AlertCircle size={14} /> {errors.correoElectronico}
               </span>
             )}
           </div>
 
           <div className="form-group">
-            <label htmlFor="carrera">Carrera Profesional *</label>
+            <label htmlFor="carreraProfesional">Carrera Profesional *</label>
             <select
-              id="carrera"
-              name="carrera"
-              value={formData.carrera}
+              id="carreraProfesional"
+              name="carreraProfesional"
+              value={formData.carreraProfesional}
               onChange={handleChange}
               disabled={loading}
-              className={errors.carrera ? 'error' : ''}
+              className={errors.carreraProfesional ? 'error' : ''}
             >
               <option value="">Seleccione una carrera</option>
               <option value="Ingeniería de Sistemas">Ingeniería de Sistemas</option>
@@ -227,9 +242,9 @@ function StudentModal({ isOpen, onClose, onSave, student }) {
               <option value="Ingeniería Eléctrica">Ingeniería Eléctrica</option>
               <option value="Ingeniería Industrial">Ingeniería Industrial</option>
             </select>
-            {errors.carrera && (
+            {errors.carreraProfesional && (
               <span className="field-error">
-                <AlertCircle size={14} /> {errors.carrera}
+                <AlertCircle size={14} /> {errors.carreraProfesional}
               </span>
             )}
           </div>

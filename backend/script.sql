@@ -4,8 +4,8 @@
 -- ============================================
 
 -- Crear la base de datos
-CREATE DATABASE IF NOT EXISTS sistema_estudiantes;
-USE sistema_estudiantes;
+CREATE DATABASE IF NOT EXISTS gestion_estudiantes;
+USE gestion_estudiantes;
 
 -- ============================================
 -- Tabla: usuarios
@@ -35,13 +35,9 @@ CREATE TABLE IF NOT EXISTS estudiantes (
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 -- ============================================
--- Datos de prueba para usuarios
+-- Los usuarios deben registrarse mediante POST /register para que la
+-- aplicación genere correctamente el hash BCrypt de la contraseña.
 -- ============================================
--- Nota: La contraseña debe ser encriptada por la aplicación
--- Estos son ejemplos con contraseñas en texto plano para pruebas iniciales
-INSERT INTO usuarios (correo, password) VALUES 
-('admin@uncp.edu.pe', '$2a$10$xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx'),
-('usuario@uncp.edu.pe', '$2a$10$xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx');
 
 -- ============================================
 -- Datos de prueba para estudiantes

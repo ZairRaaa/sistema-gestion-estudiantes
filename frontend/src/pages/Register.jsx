@@ -54,8 +54,7 @@ function Register() {
     setLoading(true);
     
     const result = await authService.register({
-      nombre: formData.nombre,
-      email: formData.email,
+      correo: formData.email,
       password: formData.password
     });
     
