@@ -98,6 +98,39 @@
   cursor: not-allowed;
 }
 
+.input-with-icon {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.input-with-icon input {
+  flex: 1;
+  padding-right: 2.5rem;
+}
+
+.toggle-password {
+  position: absolute;
+  right: 0.75rem;
+  background: none;
+  border: none;
+  color: var(--text-light);
+  cursor: pointer;
+  padding: 0.5rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: color 0.3s ease;
+}
+
+.toggle-password:hover {
+  color: var(--secondary-blue);
+}
+
+.toggle-password:focus {
+  outline: none;
+}
+
 .btn-primary {
   padding: 0.95rem;
   background: linear-gradient(135deg, var(--primary-blue), var(--secondary-blue));
