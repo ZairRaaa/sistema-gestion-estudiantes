@@ -33,7 +33,10 @@ function Login() {
 
     setLoading(true);
     
-    const result = await authService.login(formData);
+    const result = await authService.login({
+      correo: formData.email,
+      password: formData.password
+    });
     
     if (result.success) {
       navigate('/dashboard');

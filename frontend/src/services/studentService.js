@@ -15,19 +15,6 @@ export const studentService = {
     }
   },
 
-  // Obtener un estudiante por ID
-  getById: async (id) => {
-    try {
-      const response = await api.get(`/students/${id}`);
-      return { success: true, data: response.data };
-    } catch (error) {
-      return { 
-        success: false, 
-        error: error.response?.data?.message || 'Error al obtener estudiante' 
-      };
-    }
-  },
-
   // Crear nuevo estudiante
   create: async (studentData) => {
     try {
