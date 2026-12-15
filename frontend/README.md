@@ -20,7 +20,7 @@ npm install
 
 2. Configurar variables de entorno en `.env`:
 ```
-VITE_API_URL=http://localhost:8080
+VITE_API_URL=http://localhost:8081
 ```
 
 3. Ejecutar en modo desarrollo:
